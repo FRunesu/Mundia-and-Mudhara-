@@ -1,29 +1,25 @@
 import { ArrowUp, Mail, Phone, MapPin } from 'lucide-react'
+import IconLink from './IconLink'
 import LinkedInIcon from './LinkedInIcon'
+import { FOOTER_PRACTICE_AREAS } from '../lib/practiceAreas'
+import {
+  FIRM_ADDRESS,
+  FIRM_EMAIL,
+  FIRM_LINKEDIN,
+  FIRM_PHONES,
+  NAV_ITEMS,
+} from '../lib/siteConfig'
 
-const navItems = [
-  { label: 'Home', href: '#home' },
-  { label: 'About', href: '#about' },
-  { label: 'Practice Areas', href: '#practice-areas' },
-  { label: 'Team', href: '#team' },
-  { label: 'Insights', href: '#insights' },
-  { label: 'Contact', href: '#contact' },
-]
-
-const practiceAreas = [
-  'Corporate & Commercial Law',
-  'Dispute Resolution',
-  'Conveyancing & Notarial Practice',
-  'Insolvency & Liquidation',
-  'Employment Law',
-  'Intellectual Property',
-  'Regulatory Compliance',
-]
+function ColumnHeading({ children }) {
+  return (
+    <p className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-gold">{children}</p>
+  )
+}
 
 export default function Footer() {
   return (
     <footer className="bg-navy text-white">
-      <div className="mx-auto max-w-[1480px] px-6 md:px-12 lg:px-20 py-16 md:py-20">
+      <div className="container-wide px-6 md:px-12 lg:px-20 py-16 md:py-20">
         <div className="grid gap-12 border-b border-white/10 pb-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <h3 className="heading-serif text-2xl font-medium tracking-tight text-white">
@@ -41,9 +37,9 @@ export default function Footer() {
           </div>
 
           <div>
-            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-gold">Navigation</p>
+            <ColumnHeading>Navigation</ColumnHeading>
             <nav className="space-y-3">
-              {navItems.map((item) => (
+              {NAV_ITEMS.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
@@ -56,9 +52,9 @@ export default function Footer() {
           </div>
 
           <div>
-            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-gold">Practice Areas</p>
+            <ColumnHeading>Practice Areas</ColumnHeading>
             <ul className="space-y-3">
-              {practiceAreas.map((area) => (
+              {FOOTER_PRACTICE_AREAS.map((area) => (
                 <li key={area} className="text-sm text-white/60">
                   {area}
                 </li>
@@ -67,40 +63,30 @@ export default function Footer() {
           </div>
 
           <div>
-            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-gold">Contact</p>
+            <ColumnHeading>Contact</ColumnHeading>
             <ul className="space-y-4 text-sm text-white/60">
               <li className="flex items-start gap-3">
                 <MapPin size={16} className="mt-0.5 shrink-0 text-gold" />
-                <span>6 Mold Crescent, Kensington, Harare, Zimbabwe</span>
+                <span>{FIRM_ADDRESS.oneLine}</span>
               </li>
               <li className="flex items-start gap-3">
                 <Phone size={16} className="mt-0.5 shrink-0 text-gold" />
-                <span>+263 77 470 6766</span>
+                <span>{FIRM_PHONES[0].label}</span>
               </li>
               <li className="flex items-start gap-3">
                 <Mail size={16} className="mt-0.5 shrink-0 text-gold" />
-                <a href="mailto:info@mundiaandmudhara.com" className="transition-colors hover:text-white">
-                  info@mundiaandmudhara.com
+                <a href={`mailto:${FIRM_EMAIL}`} className="transition-colors hover:text-white">
+                  {FIRM_EMAIL}
                 </a>
               </li>
             </ul>
             <div className="mt-6 flex items-center gap-3">
-              <a
-                href="https://www.linkedin.com/showcase/mundia-and-mudhara-legal-practitioners/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="grid h-10 w-10 place-items-center border border-white/15 text-white/70 transition-all hover:border-gold hover:text-gold"
-                aria-label="LinkedIn"
-              >
+              <IconLink href={FIRM_LINKEDIN} label="LinkedIn" size={10} tone="dark">
                 <LinkedInIcon size={18} />
-              </a>
-              <a
-                href="#home"
-                className="grid h-10 w-10 place-items-center border border-white/15 text-white/70 transition-all hover:border-gold hover:text-gold"
-                aria-label="Back to top"
-              >
+              </IconLink>
+              <IconLink href="#home" label="Back to top" size={10} tone="dark">
                 <ArrowUp size={18} />
-              </a>
+              </IconLink>
             </div>
           </div>
         </div>

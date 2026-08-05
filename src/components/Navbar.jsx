@@ -1,15 +1,12 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
-
-const navItems = [
-  { label: 'Home', href: '#home' },
-  { label: 'About', href: '#about' },
-  { label: 'Practice Areas', href: '#practice-areas' },
-  { label: 'Team', href: '#team' },
-  { label: 'Insights', href: '#insights' },
-  { label: 'Contact', href: '#contact' },
-]
+import {
+  FIRM_ADDRESS,
+  FIRM_EMAIL,
+  FIRM_PHONES,
+  NAV_ITEMS,
+} from '../lib/siteConfig'
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
@@ -38,7 +35,7 @@ export default function Navbar() {
           scrolled ? 'glass-nav' : 'bg-transparent'
         }`}
       >
-        <div className="mx-auto flex h-20 max-w-[1480px] items-center justify-between px-6 md:px-12 lg:px-20">
+        <div className="container-wide flex h-20 items-center justify-between px-6 md:px-12 lg:px-20">
           <a href="#home" className="flex items-center gap-3" onClick={() => setOpen(false)}>
             <span className="flex h-10 w-10 items-center justify-center border border-gold text-gold">
               <span className="heading-serif text-lg font-medium">M</span>
@@ -55,7 +52,7 @@ export default function Navbar() {
 
           <div className="flex items-center gap-6">
             <div className="hidden items-center gap-8 lg:flex">
-              {navItems.map((item) => (
+              {NAV_ITEMS.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
@@ -96,7 +93,7 @@ export default function Navbar() {
           >
             <div className="flex flex-col px-6 pt-28 pb-10">
               <div className="space-y-1">
-                {navItems.map((item, index) => (
+                {NAV_ITEMS.map((item, index) => (
                   <motion.a
                     key={item.href}
                     href={item.href}
@@ -120,11 +117,9 @@ export default function Navbar() {
                 className="mt-12 space-y-4"
               >
                 <p className="text-xs uppercase tracking-[0.18em] text-gold">Contact</p>
-                <p className="text-sm text-white/60">
-                  6 Mold Crescent, Kensington, Harare
-                </p>
-                <p className="text-sm text-white/60">+263 77 470 6766</p>
-                <p className="text-sm text-white/60">info@mundiaandmudhara.com</p>
+                <p className="text-sm text-white/60">{FIRM_ADDRESS.shortLine}</p>
+                <p className="text-sm text-white/60">{FIRM_PHONES[0].label}</p>
+                <p className="text-sm text-white/60">{FIRM_EMAIL}</p>
               </motion.div>
             </div>
           </motion.div>

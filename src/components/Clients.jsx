@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { fadeInUp, fadeInUpCard } from '../lib/motion'
 
 const clients = [
   {
@@ -16,14 +17,8 @@ const clients = [
 export default function Clients() {
   return (
     <section className="relative overflow-hidden bg-ink-soft text-white">
-      <div className="mx-auto max-w-[1480px] px-5 py-16 md:px-10 md:py-20 lg:px-16">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-10"
-        >
+      <div className="container-wide px-5 py-16 md:px-10 md:py-20 lg:px-16">
+        <motion.div {...fadeInUp({ y: 20 })} className="mb-10">
           <span className="font-mono text-xs uppercase tracking-[0.2em] text-white/50">
             Trusted By
           </span>
@@ -33,10 +28,7 @@ export default function Clients() {
           {clients.map((client, i) => (
             <motion.div
               key={client.name}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-50px' }}
-              transition={{ delay: i * 0.1, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+              {...fadeInUpCard(i)}
               className="group relative overflow-hidden border border-white/10"
             >
               <div className="relative h-48 overflow-hidden md:h-56">
