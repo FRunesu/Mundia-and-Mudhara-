@@ -1,23 +1,37 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
-import { Mail, Phone, MapPin, Send, CheckCircle2, Clock } from 'lucide-react'
+import { Mail, Phone, MapPin, Send, CheckCircle2, AlertCircle, Clock } from 'lucide-react'
 import LinkedInIcon from './LinkedInIcon'
 
 const FIRM_EMAIL = 'info@mundiaandmudhara.com'
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' })
-  const [sent, setSent] = useState(false)
+  const [status, setStatus] = useState('idle') // 'idle' | 'success' | 'error'
+  const resetTimer = useRef(null)
+
+  useEffect(() => () => clearTimeout(resetTimer.current), [])
 
   const handleSubmit = (e) => {
     e.preventDefault()
     const subject = `Inquiry: ${form.subject || 'Legal Services'} — ${form.name}`
     const body = `${form.message}\n\nFrom: ${form.name}\nEmail: ${form.email}`
     const mailtoUrl = `mailto:${FIRM_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-    window.location.href = mailtoUrl
-    setSent(true)
-    setTimeout(() => {
-      setSent(false)
+
+    try {
+      window.location.href = mailtoUrl
+    } catch (err) {
+      // Some browsers/environments throw when no mail handler is registered.
+      // Surface the failure instead of pretending the message was sent.
+      console.error('Failed to open mail client for contact form', err)
+      setStatus('error')
+      return
+    }
+
+    setStatus('success')
+    clearTimeout(resetTimer.current)
+    resetTimer.current = setTimeout(() => {
+      setStatus('idle')
       setForm({ name: '', email: '', subject: '', message: '' })
     }, 3000)
   }
@@ -188,10 +202,10 @@ export default function Contact() {
               </div>
               <button
                 type="submit"
-                disabled={sent}
+                disabled={status === 'success'}
                 className="btn-gold w-full justify-center disabled:opacity-70"
               >
-                {sent ? (
+                {status === 'success' ? (
                   <>
                     <CheckCircle2 size={18} />
                     <span>Opening your email client...</span>
@@ -203,6 +217,23 @@ export default function Contact() {
                   </>
                 )}
               </button>
+
+              {status === 'error' && (
+                <p
+                  role="alert"
+                  className="flex items-start gap-2 text-sm text-red-600"
+                >
+                  <AlertCircle size={16} className="mt-0.5 shrink-0" />
+                  <span>
+                    We couldn&apos;t open your email client. Please email us
+                    directly at{' '}
+                    <a href={`mailto:${FIRM_EMAIL}`} className="link-underline font-medium">
+                      {FIRM_EMAIL}
+                    </a>
+                    .
+                  </span>
+                </p>
+              )}
             </form>
           </motion.div>
         </div>
