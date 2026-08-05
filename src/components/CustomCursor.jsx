@@ -1,6 +1,10 @@
 import { useEffect, useState } from 'react'
 import { motion, useMotionValue, useSpring } from 'framer-motion'
 
+const DOT_SPRING = { damping: 25, stiffness: 400, mass: 0.3 }
+const RING_SPRING = { damping: 30, stiffness: 200, mass: 0.5 }
+const CURSOR_BASE = 'fixed top-0 left-0 w-4 h-4 rounded-full pointer-events-none z-[9998]'
+
 export default function CustomCursor() {
   const [hovering, setHovering] = useState(false)
   const [hidden, setHidden] = useState(true)
@@ -8,9 +12,10 @@ export default function CustomCursor() {
   const cursorX = useMotionValue(-100)
   const cursorY = useMotionValue(-100)
 
-  const springConfig = { damping: 25, stiffness: 400, mass: 0.3 }
-  const x = useSpring(cursorX, springConfig)
-  const y = useSpring(cursorY, springConfig)
+  const x = useSpring(cursorX, DOT_SPRING)
+  const y = useSpring(cursorY, DOT_SPRING)
+  const ringX = useSpring(cursorX, RING_SPRING)
+  const ringY = useSpring(cursorY, RING_SPRING)
 
   useEffect(() => {
     const moveCursor = (e) => {
@@ -49,21 +54,18 @@ export default function CustomCursor() {
           opacity: hidden ? 0 : 1,
         }}
         transition={{ duration: 0.2 }}
-        className="fixed top-0 left-0 w-4 h-4 rounded-full bg-ink pointer-events-none z-[9998] mix-blend-difference"
+        className={`${CURSOR_BASE} bg-ink mix-blend-difference`}
       />
 
       {/* Outer ring */}
       <motion.div
-        style={{
-          x: useSpring(cursorX, { damping: 30, stiffness: 200, mass: 0.5 }),
-          y: useSpring(cursorY, { damping: 30, stiffness: 200, mass: 0.5 }),
-        }}
+        style={{ x: ringX, y: ringY }}
         animate={{
           scale: hovering ? 1.8 : 1,
           opacity: hidden ? 0 : 0.5,
         }}
         transition={{ duration: 0.2 }}
-        className="fixed top-0 left-0 w-4 h-4 rounded-full border border-ink pointer-events-none z-[9998]"
+        className={`${CURSOR_BASE} border border-ink`}
       />
     </>
   )

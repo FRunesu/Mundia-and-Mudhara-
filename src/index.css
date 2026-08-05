@@ -86,6 +86,18 @@
     @apply px-6 md:px-12 lg:px-20 py-16 md:py-24;
   }
 
+  .container-wide {
+    @apply mx-auto max-w-[1480px];
+  }
+
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.2em] text-gold;
+  }
+
+  .field-label {
+    @apply mb-2 block text-xs font-semibold uppercase tracking-[0.14em] text-ink-faint;
+  }
+
   .heading-display {
     font-family: var(--font-display);
     @apply font-light tracking-tight;

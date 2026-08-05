@@ -1,5 +1,9 @@
 import { motion } from 'framer-motion'
 import { BookOpen, ArrowRight } from 'lucide-react'
+import IconFrame from './IconFrame'
+import SectionHeading from './SectionHeading'
+import { fadeInUp, fadeInUpCard } from '../lib/motion'
+import { FIRM_LINKEDIN_POSTS } from '../lib/siteConfig'
 
 const insights = [
   {
@@ -16,31 +20,19 @@ export default function WhyWebsite() {
     <section id="insights" className="section-padding relative overflow-hidden bg-navy text-white">
       <div className="absolute inset-0 pattern-dots opacity-20" />
 
-      <div className="relative z-10 mx-auto max-w-[1480px]">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+      <div className="relative z-10 container-wide">
+        <SectionHeading
+          eyebrow="Insights"
+          title="Perspectives from our legal team"
+          tone="light"
           className="mb-16"
-        >
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
-            Insights
-          </span>
-          <h2 className="mt-6 max-w-4xl heading-serif text-[clamp(2.5rem,6vw,5rem)] font-light leading-[1.02] tracking-tight text-white">
-            Perspectives from our legal team
-          </h2>
-          <div className="mt-8 h-px w-24 bg-gold" />
-        </motion.div>
+        />
 
         <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr]">
           {insights.map((article, i) => (
             <motion.article
               key={article.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-50px' }}
-              transition={{ delay: i * 0.1, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+              {...fadeInUpCard(i)}
               className="group border border-white/10 p-8 transition-colors duration-500 hover:border-gold/40 md:p-12"
             >
               <div className="flex items-center gap-4 text-xs uppercase tracking-[0.16em] text-gold">
@@ -67,16 +59,13 @@ export default function WhyWebsite() {
           ))}
 
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-50px' }}
-            transition={{ delay: 0.15, duration: 0.6 }}
+            {...fadeInUp({ delay: 0.15, margin: '-50px', ease: null })}
             className="flex flex-col justify-between border border-white/10 p-8 md:p-10"
           >
             <div>
-              <div className="flex h-12 w-12 items-center justify-center border border-gold/30 text-gold">
+              <IconFrame size={12} className="text-gold">
                 <BookOpen size={22} />
-              </div>
+              </IconFrame>
               <h3 className="mt-6 heading-serif text-2xl font-light text-white">
                 Legal Insights &amp; Updates
               </h3>
@@ -88,7 +77,7 @@ export default function WhyWebsite() {
             <div className="mt-8 space-y-3 border-t border-white/10 pt-8">
               <p className="text-xs uppercase tracking-[0.16em] text-gold">Stay Connected</p>
               <a
-                href="https://www.linkedin.com/showcase/mundia-and-mudhara-legal-practitioners/posts/"
+                href={FIRM_LINKEDIN_POSTS}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-sm text-white/70 transition-colors hover:text-gold"
