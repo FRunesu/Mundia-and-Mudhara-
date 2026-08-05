@@ -4,6 +4,19 @@ import { Mail, Phone, MapPin, Send, CheckCircle2, Clock } from 'lucide-react'
 import LinkedInIcon from './LinkedInIcon'
 
 const FIRM_EMAIL = 'info@mundiaandmudhara.com'
+const MAX_LENGTHS = { name: 100, email: 254, subject: 150, message: 2000 }
+
+// Strips control characters and clamps length so nothing unexpected reaches the
+// user's mail client through the mailto URL. Line breaks survive in the body.
+const isControlChar = (char) => char < ' ' || char === '\u007f'
+
+const sanitize = (value, max, { keepNewlines = false } = {}) =>
+  Array.from(value, (char) =>
+    isControlChar(char) && !(keepNewlines && char === '\n') ? ' ' : char,
+  )
+    .join('')
+    .trim()
+    .slice(0, max)
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' })
@@ -11,8 +24,11 @@ export default function Contact() {
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    const subject = `Inquiry: ${form.subject || 'Legal Services'} — ${form.name}`
-    const body = `${form.message}\n\nFrom: ${form.name}\nEmail: ${form.email}`
+    const name = sanitize(form.name, MAX_LENGTHS.name)
+    const email = sanitize(form.email, MAX_LENGTHS.email)
+    const message = sanitize(form.message, MAX_LENGTHS.message, { keepNewlines: true })
+    const subject = `Inquiry: ${sanitize(form.subject, MAX_LENGTHS.subject) || 'Legal Services'} — ${name}`
+    const body = `${message}\n\nFrom: ${name}\nEmail: ${email}`
     const mailtoUrl = `mailto:${FIRM_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
     window.location.href = mailtoUrl
     setSent(true)
@@ -139,6 +155,7 @@ export default function Contact() {
                   type="text"
                   name="name"
                   required
+                  maxLength={MAX_LENGTHS.name}
                   value={form.name}
                   onChange={handleChange}
                   className="input-field"
@@ -153,6 +170,7 @@ export default function Contact() {
                   type="email"
                   name="email"
                   required
+                  maxLength={MAX_LENGTHS.email}
                   value={form.email}
                   onChange={handleChange}
                   className="input-field"
@@ -166,6 +184,7 @@ export default function Contact() {
                 <input
                   type="text"
                   name="subject"
+                  maxLength={MAX_LENGTHS.subject}
                   value={form.subject}
                   onChange={handleChange}
                   className="input-field"
@@ -179,6 +198,7 @@ export default function Contact() {
                 <textarea
                   name="message"
                   required
+                  maxLength={MAX_LENGTHS.message}
                   rows={5}
                   value={form.message}
                   onChange={handleChange}
